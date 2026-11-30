@@ -6,12 +6,13 @@
 class Game {
     private:
         int highestScore;
-        int dropSpeed;
+        int dropSpeed; // have this class somehow be connected to Piece class
     public:
         Game();
         int getHighestScore();
         int getDropSpeed();
         bool setDropSpeed();
+        int pickPiece();
 };
 
 #endif

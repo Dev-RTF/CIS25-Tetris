@@ -10,7 +10,7 @@ Graphics::Graphics() {
             board[r][c] = '#';
         }
     }
-    
+
     // fill canvas
     for (int r = 0; r < canvas.size(); r++) {
         for (int c = 0; c < canvas[r].size(); c++) {
@@ -38,13 +38,23 @@ Graphics::Graphics() {
             else if (c == canvas[0].size() - canvas[0].size() || c == canvas[0].size() - 1) {
                 canvas[r][c] = "│";
             }
+            else {
+                canvas[r][c] = " ";
+            }
         }
     }
 }
 
-// void Graphics::updateCanvas() {
-
-// }
+void Graphics::updateCanvas() {
+    // loop through canvas, and then replace spaces with whatever is in board
+    for (int r = 1; r < canvas.size() - 1; r++) {
+        for (int c = 1; c < canvas[r].size() - 1; c++) {
+            if (canvas[r][c] == " ") {
+                canvas[r][c] = board[r][c];
+            }
+        }
+    }
+}
 
 void Graphics::drawCanvas() {
     

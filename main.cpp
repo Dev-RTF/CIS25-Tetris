@@ -2,6 +2,8 @@
 #include <vector>
 #include <utility> // for std::move
 #include <algorithm> // for std::reverse
+#include <thread> // for std::this_thread::sleep_for
+#include <chrono> // for std::chrono::seconds
 
 #include "Graphics.h"
 
@@ -72,6 +74,11 @@ int main() {
 
     Graphics canvas;
     canvas.drawCanvas();
+
+    std::this_thread::sleep_for(std::chrono::seconds(3));
+
+    canvas.updateCanvas();
+    canvas.drawCanvas(); // draw canvas with board loaded in
     // vector<vector<string>> grid = {
     //     {"X", "X", "X"},
     //     {".", ".", "X"}

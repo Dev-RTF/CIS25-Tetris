@@ -16,7 +16,7 @@ class Graphics {
     public:
         // print out the current board
         Graphics();
-        void updateCanvas();
+        void updateCanvas(); // updates board to be added onto canvas upon call of drawCanvas
         void drawCanvas();
         
 };
