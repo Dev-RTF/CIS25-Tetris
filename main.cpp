@@ -75,7 +75,7 @@ int main() {
     Graphics canvas;
     canvas.drawCanvas();
 
-    std::this_thread::sleep_for(std::chrono::seconds(3));
+    std::this_thread::sleep_for(std::chrono::seconds(1));
 
     canvas.updateCanvas();
     canvas.drawCanvas(); // draw canvas with board loaded in
@@ -110,6 +110,9 @@ int main() {
     // printGrid(grid);
 
     // the pattern seems to be swap-transpose-transpose-reverse for every two rotations from the original position
+
+    /* ░░ ██ ▓▓ */
+    // ghost piece, settled piece, falling piece
     
     return 0;
 }
@@ -162,7 +165,7 @@ class Graphics {
     +drawCanvas() void
 }
 
-Game *-- "1" Graphics
-Game *-- "1" Piece
-Game --> "1" Player
+Game --> "1" Graphics
+Game --> "1" Piece
+Game <-- "1" Player
 */

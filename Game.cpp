@@ -1,5 +1,11 @@
 #include "Game.h"
+#include "Graphics.h"
+#include "Piece.h"
 
-int Game::pickPiece() {
+Piece* Game::pickPiece() {
     
+}
+
+bool Game::fall() {
+
 }

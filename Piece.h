@@ -2,13 +2,37 @@
 #define PIECE_H
 
 #include <string>
+#include <vector>
 using namespace std;
 
 // This class handles data and functions regarding Tetris pieces.
 
 class Piece {
     private:
-        string type; // the type of piece
+        
+        vector<vector<vector<string>>> pieces = {
+            {
+                // 2D array for piece 1
+            },
+
+            {
+                
+            },
+
+            {
+
+            },
+
+            {
+
+            },
+        };
+
+        vector<vector<string>> grid = {
+            {"X", "X", "X"},
+            {".", ".", "X"}
+        };
+        string currentType; // the type of the current falling piece
         char direction;
         int posX;
         int posY;
