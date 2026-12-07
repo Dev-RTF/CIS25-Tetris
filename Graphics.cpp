@@ -58,8 +58,26 @@ void Graphics::updateCanvas() {
 
 
 void Graphics::drawCanvas() {
+
+    string currentDisplay;
+    currentDisplay += "\033[H"; // this escape code ensures that the current canvas replaces the old canvas instead of printing below it
     
-    /*
+    for (int r = 0; r < canvas.size(); r++) {
+        for (int c = 0; c < canvas[r].size(); c++) {
+            currentDisplay += canvas[r][c];
+
+        }
+        currentDisplay += "\n";
+    }
+
+    cout << currentDisplay; // print the updated everything
+}
+
+
+/*
+
+void Graphics::drawCanvas() {
+    
     a totally blank canvas uses these ┌ ┐└ ┘ ─ │ and looks something like this:
     
     ┌────────────────────────────────────────────────┐
@@ -90,7 +108,7 @@ void Graphics::drawCanvas() {
     
     
     
-    */
+    
     
     for (int r = 0; r < canvas.size(); r++) {
         for (int c = 0; c < canvas[r].size(); c++) {
@@ -100,3 +118,5 @@ void Graphics::drawCanvas() {
         cout << endl;
     }
 }
+
+*/

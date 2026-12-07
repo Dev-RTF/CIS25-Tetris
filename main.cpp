@@ -73,12 +73,21 @@ bool reverse(vector<vector<string>>& matrix) {
 int main() {
 
     Graphics canvas;
-    canvas.drawCanvas();
 
-    std::this_thread::sleep_for(std::chrono::seconds(1));
+    bool gameRunning = true;
+    int i = 1;
+    
+    while (gameRunning) {
+        
+        canvas.drawCanvas();
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        canvas.updateCanvas();
+        
+        cout << i << endl;
+        i++;
+        if (i > 10) { gameRunning = false; }
+    }
 
-    canvas.updateCanvas();
-    canvas.drawCanvas(); // draw canvas with board loaded in
     // vector<vector<string>> grid = {
     //     {"X", "X", "X"},
     //     {".", ".", "X"}
