@@ -2,4 +2,4 @@
 The final project for CIS25: Tetris
 
 Mermaid Diagram:
-<img width="1549" height="1103" alt="Screenshot 2026-12-02 114704" src="https://github.com/user-attachments/assets/94796f61-5ed8-4224-af02-e8a524f227af" />
+<img width="1387" height="1002" alt="Screenshot 2026-12-09 001902" src="https://github.com/user-attachments/assets/ee97a842-bf7e-46fa-a304-a19c2ce00d6e" />
