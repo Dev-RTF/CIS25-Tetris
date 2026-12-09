@@ -4,29 +4,38 @@
 #include <chrono> // for std::chrono::seconds
 
 #include "Graphics.h"
+#include "Game.h"
 
 using namespace std;
 
 int main() {
-
-    Graphics canvas;
+    Game game(1, 0);
 
     cout << "\033[?25l"; // hide the cursor
-    bool gameRunning = true;
+    game.run();
     int i = 1;
     
-    while (gameRunning) {
+    while (game.isGameRunning()) {
         
-        canvas.drawCanvas();
+        game.getGraphics().drawCanvas();
+        
+        if (game.isPiecePresent() == 0) {
+            game.pickNextPiece();
+        }
+
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        canvas.updateCanvas();
+        game.getGraphics().updateCanvas();
         
-        cout << i << endl;
+        
+        
+        
+        // cout << i << endl;
         i++;
-        if (i > 10) { gameRunning = false; }
+        if (i > 10) { game.stop(); }
     }
 
     cout << "\033[?25h"; // unhide the cursor
+    cout << "Done" << endl;
     return 0;
 }
 
@@ -45,7 +54,6 @@ class Player {
     -score: int
     +addPoints(points : int) bool
     +getScore() int
-    keyboard stuff
 }
 
 class Piece {
@@ -80,5 +88,5 @@ class Graphics {
 
 Game --> "1" Graphics
 Game --> "1" Piece
-Game <-- "1" Player
+Game --> "1" Player
 */

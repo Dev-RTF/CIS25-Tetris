@@ -63,16 +63,25 @@ bool Piece::reverse(vector<vector<string>>& matrix) {
 
 // Public functions
 
+void Piece::resetAttributes() {
+    currentType = 0;
+    direction = 0;
+    posX = 23;
+    posY = 1;
+}
+
 // Constructor
-Piece::Piece(int piece) : currentType(piece) {
+Piece::Piece(int firstPiece) : currentType(firstPiece) {
     currentPiece = pieces[currentType];
     direction = 0; // TODO: decide - direction is always the same or random when a piece spawns
     posX = 23; // spawns at center top
     posY = 1;
 }
 
-
-
+void Piece::setPiece(int type) {
+    currentType = type;
+    currentPiece = pieces[currentType];
+}
 
 
 
