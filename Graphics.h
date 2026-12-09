@@ -18,6 +18,9 @@ class Graphics {
         Graphics();
         void updateCanvas(); // updates board to be added onto canvas upon call of drawCanvas
         void drawCanvas();
+
+        array<array<string, 50>, 50>& getBoard();
+        void setBoard(array<array<string, 50>, 50>& newBoard);
         
 };
 

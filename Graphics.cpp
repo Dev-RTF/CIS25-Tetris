@@ -4,10 +4,10 @@
 using namespace std;
 
 Graphics::Graphics() {
-    // fill board with something to test
+    // fill board
     for (int r = 0; r < board.size(); r++) {
         for (int c = 0; c < board[r].size(); c++) {
-            board[r][c] = "█";
+            board[r][c] = " "; // █
         }
     }
 
@@ -73,6 +73,11 @@ void Graphics::drawCanvas() {
     cout << currentDisplay; // print the updated everything
 }
 
+array<array<string, 50>, 50>& Graphics::getBoard() { return board; }
+
+void Graphics::setBoard(array<array<string, 50>, 50>& newBoard) {
+    board = newBoard;
+}
 
 /*
 

@@ -33,9 +33,9 @@ class Piece {
             },
 
             {
-                // 3: probably shouldn't allow player to rotate this, not that it would do anything
-                {"▓", "▓"},
-                {"▓", "▓"}
+                // 3: shouldn't allow player to rotate this
+                {"▓", "▓", " "},
+                {"▓", "▓", " "}
 
             },
         };
@@ -59,6 +59,7 @@ class Piece {
 
         void setPiece(int type);
         void resetAttributes();
+        vector<vector<string>> getCurrentPiece();
 };
 
 #endif

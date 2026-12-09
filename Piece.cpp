@@ -83,6 +83,10 @@ void Piece::setPiece(int type) {
     currentPiece = pieces[currentType];
 }
 
+vector<vector<string>> Piece::getCurrentPiece() { return currentPiece; }
+
+int Piece::getPosX() { return posX; }
+int Piece::getPosY() { return posY; }
 
 
 
@@ -97,10 +101,7 @@ void Piece::setPiece(int type) {
 
 
 
-
-
-
-// // testing purposes only
+// // for testing purposes only
 // void printGrid(vector<vector<string>>& matrix) {
 //     for (int r = 0; r < matrix.size(); r++) {
 //         for (int c = 0; c < matrix[r].size(); c++) {

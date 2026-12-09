@@ -13,26 +13,38 @@ int main() {
 
     cout << "\033[?25l"; // hide the cursor
     game.run();
-    int i = 1;
     
-    while (game.isGameRunning()) {
-        
-        game.getGraphics().drawCanvas();
-        
-        if (game.isPiecePresent() == 0) {
-            game.pickNextPiece();
-        }
+    // testing
+    game.getGraphics().drawCanvas();
+    
+    // game.drawPieceToCanvas(); // segmentation fault, core dumped 
+    
+    game.getGraphics().updateCanvas();
+    game.getGraphics().drawCanvas(); 
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        game.getGraphics().updateCanvas();
+
+    // int i = 1;
+    
+    // while (game.isGameRunning()) {
+        
+    //     game.getGraphics().drawCanvas();
+        
+    //     if (game.isPiecePresent() == 0) {
+    //         game.pickNextPiece();
+    //     }
+
+    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        
+    //     game.fall();
+    //     game.getGraphics().updateCanvas();
         
         
         
         
-        // cout << i << endl;
-        i++;
-        if (i > 10) { game.stop(); }
-    }
+    //     // cout << i << endl;
+    //     i++;
+    //     if (i > 20) { game.stop(); }
+    // }
 
     cout << "\033[?25h"; // unhide the cursor
     cout << "Done" << endl;
@@ -43,7 +55,6 @@ int main() {
 /*
 Consider putting Graphics in Game, or giving Graphics a Game pointer so that Game's data can be used in Graphics (dropSpeed, etc.)
 Figure out the relationship between Player and Game.
-Player should outlive Game
 
 Current Mermaid diagram:
 

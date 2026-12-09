@@ -3,6 +3,8 @@
 #include "Piece.h"
 #include "Player.h"
 
+#include <random>
+
 Game::Game(int speed, int firstPiece) : piece(firstPiece), pieceIsPresent(true) {
     if (speed < 1) {
         dropSpeed = 1;
@@ -20,29 +22,61 @@ void Game::stop() {
 }
 
 int Game::pickNextPiece() {
-    int choice = 1;
-    piece.resetAttributes();
-    piece.setPiece(choice); 
-    /* TODO: Decide who calls the randomizer.
-    Keep in mind that main should only create new individual pieces (I mean setting new ones) if
-    1) A piece's position has been confirmed (falling into place)
-    2) If that happens, pieceIsPresent is set to false
-    In main:
-    if pieceIsPresent is false:
-        pickNextPiece();
-    
-    in THIS function:
-        int choice = randomizer(0, 3); // 0 to 3 inclusive
-        setPiece(choice);
+    random_device randomDevice; // getting a seed from hardware
+    mt19937 gen(randomDevice()); // putting it in as the seed for a Mersenne Twister generator
+    uniform_int_distribution<int> distribution(0, 3); // set the range [0, 3] inclusive
+    // so apparently this transforms the output of the Mersenne Twister generator
 
-    TODO 2: Reconsider the role of the Player class. Perhaps Game should own it.
-    */
+    int choice = distribution(gen); // get the random number
+
+    piece.resetAttributes();
+    piece.setPiece(choice);
 
     return choice;
 }
 
 bool Game::fall() {
+    bool canFall = true; // TODO: Game will handle this later...
+    if (!canFall) {
+        return false;
+    }
+    
+    array<array<string, 50>, 50> board = graphics.getBoard();
+
+    // move each row down starting from the bottom
+    for (int i = board.size() - 1; i > 0; i--) {
+        board[i] = board[i - 1];
+    }
+
+    // set first row to be just space
+    board[0].fill(" ");
+
+    graphics.setBoard(board);
+    
     return true;
+}
+
+// used only to add a piece to the canvas
+void Game::drawPieceToCanvas() {
+    vector<vector<string>> pieceToDraw = piece.getCurrentPiece();
+    int posX = piece.getPosX();
+    int posY = piece.getPosY();
+
+    // get graphics
+    array<array<string, 50>, 50> board = graphics.getBoard();
+    
+    // update the board
+    for (int r = posY; r < (r + pieceToDraw.size()); r++) {
+        int r_Piece = 0; // iterator for pieceToDraw
+        for (int c = posX; c < (c + pieceToDraw[0].size()); c++) {
+            int c_Piece = 0; // another iterator for pieceToDraw
+            board[r][c] = pieceToDraw[r_Piece][c_Piece];
+            c_Piece++;
+        }
+        r_Piece++;
+    }
+
+    graphics.setBoard(board);
 }
 
 bool Game::isGameRunning() { return isRunning; }
