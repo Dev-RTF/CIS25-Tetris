@@ -13,38 +13,36 @@ int main() {
 
     cout << "\033[?25l"; // hide the cursor
     game.run();
-    
-    // testing
-    game.getGraphics().drawCanvas();
-    
-    // game.drawPieceToCanvas(); // segmentation fault, core dumped 
-    
-    game.getGraphics().updateCanvas();
-    game.getGraphics().drawCanvas(); 
 
-
-    // int i = 1;
+    // main game loop
+    int i = 1;
     
-    // while (game.isGameRunning()) {
+    while (game.isGameRunning()) {
         
-    //     game.getGraphics().drawCanvas();
+        game.getGraphics().drawCanvas();
         
-    //     if (game.isPiecePresent() == 0) {
-    //         game.pickNextPiece();
-    //     }
+        
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        
+        game.fall();
+        game.getGraphics().cleanPieceResidue(
+            game.getPiece().getPosX(),
+            game.getPiece().getPosY(),
+            game.getPiece().getDimensionX(),
+            game.getPiece().getDimensionY()
+        );
+        game.getGraphics().updateCanvas();
+        
+        // isPiecePresent() is false when a piece has landed, making it so that you can't interact it anymore.
+        if (game.isPiecePresent() == 0) {
+            game.pickNextPiece();
+            game.addPieceToCanvas();
+        }
 
-    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        
-    //     game.fall();
-    //     game.getGraphics().updateCanvas();
-        
-        
-        
-        
-    //     // cout << i << endl;
-    //     i++;
-    //     if (i > 20) { game.stop(); }
-    // }
+        // cout << i << endl;
+        i++;
+        if (i > 20) { game.stop(); }
+    }
 
     cout << "\033[?25h"; // unhide the cursor
     cout << "Done" << endl;
@@ -63,38 +61,77 @@ classDiagram
 
 class Player {
     -score: int
+    
     +addPoints(points : int) bool
     +getScore() int
 }
 
 class Piece {
-    -type : string
-    -direction : char
+    -pieces : vector<vector<vector<string>>>
+    -currentPiece : vector<vector<string>>
+    -currentType : int
+    -direction : int
     -posX : int
     -posY : int
+    -dimensionX : int
+    -dimensionY : int
+    -static transpose(matrix : vector<vector<string>>&) bool
+    -static swap(matrix : vector<vector<string>>&) bool
+    -static reverse(matrix : vector<vector<string>>&) bool
+
+    +Piece(firstPiece : int)
     +rotate(key : char) bool
     +place() void
     +getPosX() int
     +getPosY() int
+    +getDimensionX() int
+    +getDimensionY() int
+    +changePosX(amount : int) int
+    +changePosY(amount : int) int
+    +setDimensionX(x : int) int
+    +setDimensionY(y : int) int
+    +setPiece(type : int) void
+    +resetAttributes() void
+    +getCurrentPiece() vector<vector<string>>
 }
 
 class Game {
     -highestScore : int
     -dropSpeed : int
-    -pieces : array<array<array<string, x>, y>, z>
+    -isRunning : bool
+    -pieceIsPresent : bool
+    -graphics : Graphics
+    -piece : Piece
+    -player : Player
+
+    +Game(speed : int, firstPiece : int)
+    +run() void
+    +stop() void
+    +pickNextPiece() int
+    +fall() bool
+    +addPieceToCanvas() void
+    +setDropSpeed() bool
+    +isGameRunning() bool
+    +isPiecePresent() bool
+    +getPiece() Piece&
+    +getGraphics() Graphics&
+    +getPlayer() Player&
     +getHighestScore() int
     +getDropSpeed() int
-    +setDropSpeed() bool
+    
+
 }
 
 class Graphics {
-    -board : array<array<string, 50>, 50>
-    -canvas : array<array<string, 52>, 52>
+    -canvas : array<array<string, 52>, 42>
+    -board : array<array<string, 50>, 40>
 
-    
     +Graphics()
     +updateCanvas() void
+    +cleanPieceResidue(pieceX : int, pieceY : int, dimensionX : int, dimensionY : int) void
     +drawCanvas() void
+    +getBoard() array<array<string, 50>, 40>&
+    +setBoard(newBoard : array<array<string, 50>, 40>&) void
 }
 
 Game --> "1" Graphics

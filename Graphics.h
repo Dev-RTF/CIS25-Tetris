@@ -9,18 +9,20 @@ using namespace std;
 
 class Graphics {
     private:
-        array<array<string, 52>, 52> canvas;
-        array<array<string, 50>, 50> board;
-
-        // array<array<array<char, x>, y>, z> pieces; // array with all pieces containing a 2d array, chars formed in the shape of a piece
+        array<array<string, 52>, 42> canvas;
+        array<array<string, 50>, 40> board;
+        
     public:
         // print out the current board
         Graphics();
         void updateCanvas(); // updates board to be added onto canvas upon call of drawCanvas
+        
+        // removes previous parts of falling pieces, given a piece's current dimensions and position
+        void cleanPieceResidue(int pieceX, int pieceY, int dimensionX, int dimensionY);
         void drawCanvas();
 
-        array<array<string, 50>, 50>& getBoard();
-        void setBoard(array<array<string, 50>, 50>& newBoard);
+        array<array<string, 50>, 40>& getBoard();
+        void setBoard(array<array<string, 50>, 40>& newBoard);
         
 };
 

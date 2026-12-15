@@ -45,6 +45,8 @@ class Piece {
         int direction; // default is 0, 1 is rotated clockwise once, 2 is rotated clockwise again, etc.
         int posX; // This is the position of the leftmost character of a piece. It must always be over 0 and under 49. 
         int posY; // ditto
+        int dimensionX;
+        int dimensionY;
 
         static bool transpose(vector<vector<string>>& matrix);
         static bool swap(vector<vector<string>>& matrix);
@@ -56,6 +58,13 @@ class Piece {
         void place(); // Taking into account the current piece's position, this function force-places a piece. This function will probably use another function that is supposed to find out where is it legal for a piece to go, which is in some way connected to the piece natural falling
         int getPosX();
         int getPosY();
+        int getDimensionX();
+        int getDimensionY();
+
+        int changePosX(int amount); // adds amount to posX, then returns new posX
+        int changePosY(int amount); // adds amount to posY, then returns new posY
+        int setDimensionX(int x);
+        int setDimensionY(int y);
 
         void setPiece(int type);
         void resetAttributes();

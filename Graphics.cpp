@@ -56,6 +56,25 @@ void Graphics::updateCanvas() {
     }
 }
 
+void Graphics::cleanPieceResidue(int pieceX, int pieceY, int dimensionX, int dimensionY) {
+    // handle top residue
+    for (int c = pieceX; c < (pieceX + dimensionX); c++) {
+        if (canvas[pieceY][c] == "▓") {
+            canvas[pieceY][c] = " ";
+        }
+    }
+
+    // handle side residue
+    for (int r = pieceY; r < pieceY + dimensionY; r++) {
+        if (canvas[r][pieceX] == "▓") {
+            canvas[r][pieceX] = " ";
+        }
+
+        if (canvas[r][pieceX + dimensionX] == "▓") {
+            canvas[r][pieceX + dimensionX] = " ";
+        }
+    }
+}
 
 void Graphics::drawCanvas() {
 
@@ -73,9 +92,9 @@ void Graphics::drawCanvas() {
     cout << currentDisplay; // print the updated everything
 }
 
-array<array<string, 50>, 50>& Graphics::getBoard() { return board; }
+array<array<string, 50>, 40>& Graphics::getBoard() { return board; }
 
-void Graphics::setBoard(array<array<string, 50>, 50>& newBoard) {
+void Graphics::setBoard(array<array<string, 50>, 40>& newBoard) {
     board = newBoard;
 }
 

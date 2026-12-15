@@ -71,11 +71,24 @@ void Piece::resetAttributes() {
 }
 
 // Constructor
-Piece::Piece(int firstPiece) : currentType(firstPiece) {
+Piece::Piece(int firstPiece) {
+    currentType = firstPiece;
     currentPiece = pieces[currentType];
     direction = 0; // TODO: decide - direction is always the same or random when a piece spawns
     posX = 23; // spawns at center top
     posY = 1;
+    dimensionX = 3;
+    dimensionY = 2;
+}
+
+int Piece::setDimensionX(int x) {
+    dimensionX = x;
+    return x;
+}
+
+int Piece::setDimensionY(int y) {
+    dimensionY = y;
+    return y;
 }
 
 void Piece::setPiece(int type) {
@@ -83,12 +96,22 @@ void Piece::setPiece(int type) {
     currentPiece = pieces[currentType];
 }
 
+int Piece::changePosX(int amount) {
+    posX += amount;
+    return posX;   
+}
+
+int Piece::changePosY(int amount) {
+    posY += amount;
+    return posY;   
+}
+
 vector<vector<string>> Piece::getCurrentPiece() { return currentPiece; }
 
 int Piece::getPosX() { return posX; }
 int Piece::getPosY() { return posY; }
-
-
+int Piece::getDimensionX() { return dimensionX; }
+int Piece::getDimensionY() { return dimensionY; }
 
 
 
