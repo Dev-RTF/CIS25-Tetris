@@ -5,14 +5,8 @@
 #include "Piece.h"
 #include "Player.h"
 
-// This class controls the game's moving parts (graphics & the one moving piece), settings, and general data about it.
-// It is ultimately controlled by a Player
-// Association.
-
-// forward declarations
-class Graphics;
-class Piece;
-class Player;
+// This class controls the game's moving parts (graphics & the one moving piece), settings, 
+// and general data about it (like the player's score).
 
 class Game {
     private:
@@ -35,7 +29,7 @@ class Game {
         // makes whatever is on the board "fall" one character down
         bool fall();
 
-        void addPieceToCanvas();
+        void addPieceToBoard();
         
         
         bool setDropSpeed();

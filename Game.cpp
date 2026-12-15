@@ -12,7 +12,7 @@ Game::Game(int speed, int firstPiece) : piece(firstPiece), pieceIsPresent(true) 
         dropSpeed = speed;
     }
     
-    addPieceToCanvas();
+    addPieceToBoard();
 }
 
 void Game::run() {
@@ -57,8 +57,8 @@ bool Game::fall() {
     return true;
 }
 
-// used only to add a piece to the canvas
-void Game::addPieceToCanvas() {
+// used only to add a piece to the board
+void Game::addPieceToBoard() {
     vector<vector<string>> pieceToDraw = piece.getCurrentPiece();
     int posX = piece.getPosX();
     int posY = piece.getPosY();

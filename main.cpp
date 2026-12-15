@@ -9,6 +9,7 @@
 using namespace std;
 
 int main() {
+    
     Game game(1, 0);
 
     cout << "\033[?25l"; // hide the cursor
@@ -25,18 +26,21 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
         
         game.fall();
+
+        // clean the canvas after falling
         game.getGraphics().cleanPieceResidue(
             game.getPiece().getPosX(),
             game.getPiece().getPosY(),
             game.getPiece().getDimensionX(),
             game.getPiece().getDimensionY()
         );
+
         game.getGraphics().updateCanvas();
         
         // isPiecePresent() is false when a piece has landed, making it so that you can't interact it anymore.
-        if (game.isPiecePresent() == 0) {
+        if (!(game.isPiecePresent())) {
             game.pickNextPiece();
-            game.addPieceToCanvas();
+            game.addPieceToBoard();
         }
 
         // cout << i << endl;
@@ -109,7 +113,7 @@ class Game {
     +stop() void
     +pickNextPiece() int
     +fall() bool
-    +addPieceToCanvas() void
+    +addPieceToBoard() void
     +setDropSpeed() bool
     +isGameRunning() bool
     +isPiecePresent() bool
