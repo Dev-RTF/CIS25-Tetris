@@ -38,23 +38,71 @@ int Game::pickNextPiece() {
 }
 
 bool Game::fall() {
-    bool canFall = true; // TODO: Get Game to handle this later...
+    array<array<string, 50>, 40> board = graphics.getBoard();
+    vector<vector<string>> currentPiece = piece.getCurrentPiece();
+    int posX = piece.getPosX();
+    int posY = piece.getPosY();
+    bool canFall = true;
+
+    for (int r = 0; r < static_cast<int>(currentPiece.size()) && canFall; r++) {
+        for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
+            if (currentPiece[r][c] != "▓") {
+                continue;
+            }
+
+            int targetY = posY + r + 1;
+            int targetX = posX + c;
+            if (targetY >= static_cast<int>(board.size()) ||
+                targetX < 0 || targetX >= static_cast<int>(board[0].size()) ||
+                board[targetY][targetX] == "█") {
+                canFall = false;
+                break;
+            }
+        }
+    }
+
     if (!canFall) {
         return false;
     }
-    
-    array<array<string, 50>, 40> board = graphics.getBoard();
 
-    // move each row down starting from the bottom
-    for (int i = board.size() - 1; i > 0; i--) {
-        board[i] = board[i - 1];
-        board[i - 1].fill(" ");
+    for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
+        for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
+            if (currentPiece[r][c] == "▓") {
+                board[posY + r][posX + c] = " ";
+            }
+        }
     }
 
     piece.changePosY(1);
+    for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
+        for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
+            if (currentPiece[r][c] == "▓") {
+                board[posY + r + 1][posX + c] = "▓";
+            }
+        }
+    }
+
     graphics.setBoard(board);
     
     return true;
+}
+
+void Game::settlePiece() {
+    array<array<string, 50>, 40> board = graphics.getBoard();
+    vector<vector<string>> currentPiece = piece.getCurrentPiece();
+    int posX = piece.getPosX();
+    int posY = piece.getPosY();
+
+    for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
+        for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
+            if (currentPiece[r][c] == "▓") {
+                board[posY + r][posX + c] = "█";
+            }
+        }
+    }
+
+    graphics.setBoard(board);
+    pieceIsPresent = false;
 }
 
 // used only to add a piece to the board

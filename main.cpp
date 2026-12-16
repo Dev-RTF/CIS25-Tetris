@@ -25,7 +25,9 @@ int main() {
         
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
         
-        game.fall();
+        if (!game.fall()) {
+            game.settlePiece();
+        }
 
         // clean the canvas after falling
         game.getGraphics().cleanPieceResidue(

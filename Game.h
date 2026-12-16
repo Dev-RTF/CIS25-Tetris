@@ -28,6 +28,7 @@ class Game {
         
         // makes whatever is on the board "fall" one character down
         bool fall();
+        void settlePiece();
 
         void addPieceToBoard();
         
