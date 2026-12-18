@@ -33,6 +33,7 @@ int Game::pickNextPiece() {
 
     piece.resetAttributes();
     piece.setPiece(choice);
+    pieceIsPresent = true;
 
     return choice;
 }
@@ -53,8 +54,11 @@ bool Game::fall() {
             int targetY = posY + r + 1;
             int targetX = posX + c;
             if (targetY >= static_cast<int>(board.size()) ||
-                targetX < 0 || targetX >= static_cast<int>(board[0].size()) ||
-                board[targetY][targetX] == "█") {
+                targetX < 0 || targetX >= static_cast<int>(board[0].size())) {
+                canFall = false;
+                break;
+            }
+            if (targetY >= 0 && board[targetY][targetX] == "█") {
                 canFall = false;
                 break;
             }
@@ -68,7 +72,10 @@ bool Game::fall() {
     for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
         for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
             if (currentPiece[r][c] == "▓") {
-                board[posY + r][posX + c] = " ";
+                int boardY = posY + r;
+                if (boardY >= 0 && boardY < static_cast<int>(board.size())) {
+                    board[boardY][posX + c] = " ";
+                }
             }
         }
     }
@@ -77,7 +84,10 @@ bool Game::fall() {
     for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
         for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
             if (currentPiece[r][c] == "▓") {
-                board[posY + r + 1][posX + c] = "▓";
+                int boardY = posY + r + 1;
+                if (boardY >= 0 && boardY < static_cast<int>(board.size())) {
+                    board[boardY][posX + c] = "▓";
+                }
             }
         }
     }
@@ -96,13 +106,27 @@ void Game::settlePiece() {
     for (int r = 0; r < static_cast<int>(currentPiece.size()); r++) {
         for (int c = 0; c < static_cast<int>(currentPiece[r].size()); c++) {
             if (currentPiece[r][c] == "▓") {
-                board[posY + r][posX + c] = "█";
+                int boardY = posY + r;
+                if (boardY >= 0 && boardY < static_cast<int>(board.size())) {
+                    board[boardY][posX + c] = "█";
+                }
             }
         }
     }
 
     graphics.setBoard(board);
     pieceIsPresent = false;
+}
+
+bool Game::checkTop() {
+    const array<array<string, 50>, 40>& board = graphics.getBoard();
+    for (const string& cell : board.front()) {
+        if (cell == "█") {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 // used only to add a piece to the board
@@ -115,11 +139,17 @@ void Game::addPieceToBoard() {
     array<array<string, 50>, 40> board = graphics.getBoard();
     
     // update the board
-    for (int r = posY; r < (posY + pieceToDraw.size()); r++) {
+    for (int r = 0; r < static_cast<int>(pieceToDraw.size()); r++) {
         
-        for (int c = posX; c < (posX + pieceToDraw[0].size()); c++) {
-
-            board[r][c] = pieceToDraw[r - posY][c - posX];
+        for (int c = 0; c < static_cast<int>(pieceToDraw[r].size()); c++) {
+            if (pieceToDraw[r][c] == "▓") {
+                int boardY = posY + r;
+                int boardX = posX + c;
+                if (boardY >= 0 && boardY < static_cast<int>(board.size()) &&
+                    boardX >= 0 && boardX < static_cast<int>(board[0].size())) {
+                    board[boardY][boardX] = "▓";
+                }
+            }
         }
     }
 

@@ -46,12 +46,10 @@ Graphics::Graphics() {
 }
 
 void Graphics::updateCanvas() {
-    // loop through canvas, and then replace spaces with whatever is in board
+    // Keep the canvas synchronized with the board, including moving and settled pieces.
     for (int r = 0; r < board.size(); r++) {
         for (int c = 0; c < board[r].size(); c++) {
-            if (canvas[r + 1][c + 1] == " ") {
-                canvas[r + 1][c + 1] = board[r][c];
-            }
+            canvas[r + 1][c + 1] = board[r][c];
         }
     }
 }

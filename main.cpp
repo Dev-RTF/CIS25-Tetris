@@ -16,38 +16,24 @@ int main() {
     game.run();
 
     // main game loop
-    int i = 1;
-    
     while (game.isGameRunning()) {
-        
-        game.getGraphics().drawCanvas();
-        
-        
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
         
         if (!game.fall()) {
             game.settlePiece();
+            if (!game.checkTop()) {
+                game.stop();
+            }
         }
 
-        // clean the canvas after falling
-        game.getGraphics().cleanPieceResidue(
-            game.getPiece().getPosX(),
-            game.getPiece().getPosY(),
-            game.getPiece().getDimensionX(),
-            game.getPiece().getDimensionY()
-        );
-
-        game.getGraphics().updateCanvas();
-        
         // isPiecePresent() is false when a piece has landed, making it so that you can't interact it anymore.
-        if (!(game.isPiecePresent())) {
+        if (!game.isPiecePresent() && game.isGameRunning()) {
             game.pickNextPiece();
             game.addPieceToBoard();
         }
 
-        // cout << i << endl;
-        i++;
-        if (i > 20) { game.stop(); }
+        game.getGraphics().updateCanvas();
+        game.getGraphics().drawCanvas();
     }
 
     cout << "\033[?25h"; // unhide the cursor
@@ -115,6 +101,8 @@ class Game {
     +stop() void
     +pickNextPiece() int
     +fall() bool
+    +settlePiece() void
+    +checkTop() bool
     +addPieceToBoard() void
     +setDropSpeed() bool
     +isGameRunning() bool
