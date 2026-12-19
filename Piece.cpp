@@ -1,10 +1,14 @@
 #include "Piece.h"
+#include "Graphics.h"
 #include <iostream>
 #include <vector>
 #include <utility> // for std::move
 #include <algorithm> // for std::reverse
 
 using namespace std;
+
+
+// Static Functions
 
 // transpose, swap, and reverse are used for rotating pieces
 
@@ -61,24 +65,21 @@ bool Piece::reverse(vector<vector<string>>& matrix) {
 }
 
 
-// Public functions
+// Public Functions
 
 void Piece::resetAttributes() {
-    currentType = 0;
     direction = 0;
-    posX = 23;
-    posY = -1;
+    currentPiece = pieces[currentType];
+    dimensionY = static_cast<int>(currentPiece.size());
+    dimensionX = static_cast<int>(currentPiece[0].size());
+    posX = (Graphics::BoardWidth - dimensionX) / 2;
+    posY = 0;
 }
 
 // Constructor
 Piece::Piece(int firstPiece) {
     currentType = firstPiece;
-    currentPiece = pieces[currentType];
-    direction = 0; // TODO: decide - direction is always the same or random when a piece spawns
-    posX = 23; // spawns at center top
-    posY = -1;
-    dimensionX = 3;
-    dimensionY = 2;
+    resetAttributes();
 }
 
 int Piece::setDimensionX(int x) {
@@ -93,7 +94,7 @@ int Piece::setDimensionY(int y) {
 
 void Piece::setPiece(int type) {
     currentType = type;
-    currentPiece = pieces[currentType];
+    resetAttributes();
 }
 
 int Piece::changePosX(int amount) {
@@ -106,13 +107,36 @@ int Piece::changePosY(int amount) {
     return posY;   
 }
 
-vector<vector<string>> Piece::getCurrentPiece() { return currentPiece; }
+// feature 3
+bool Piece::rotate() {
+    if (currentType == 3) {
+        return false;
+    }
 
+    vector<vector<string>> rotatedPiece = currentPiece;
+    bool rotated;
+    if (direction % 2 == 0) {
+        rotated = swap(rotatedPiece) && transpose(rotatedPiece);
+    } else {
+        rotated = transpose(rotatedPiece) && reverse(rotatedPiece);
+    }
+    if (!rotated) {
+        return false;
+    }
+
+    currentPiece = move(rotatedPiece);
+    direction = (direction + 1) % 4;
+    dimensionY = static_cast<int>(currentPiece.size());
+    dimensionX = static_cast<int>(currentPiece[0].size());
+    return true;
+}
+
+vector<vector<string>> Piece::getCurrentPiece() { return currentPiece; }
 int Piece::getPosX() { return posX; }
 int Piece::getPosY() { return posY; }
 int Piece::getDimensionX() { return dimensionX; }
 int Piece::getDimensionY() { return dimensionY; }
-
+int Piece::getType() { return currentType; }
 
 
 
@@ -139,32 +163,33 @@ int Piece::getDimensionY() { return dimensionY; }
 //         {"X", "X", "X"},
 //         {".", ".", "X"}
 //     };
-    
+
+       // position 0
 //     cout << "Original:\n";
 //     printGrid(grid);
     
-//     // turn 1
+//     // position 1
 //     swap(grid);
 //     transpose(grid);
     
 //     cout << "\ntranspose(swap(grid)):\n";
 //     printGrid(grid);
     
-//     // turn 2
+//     // position 2
 //     transpose(grid);    
 //     reverse(grid);
     
 //     cout << "\nreverse(transpose(transpose(swap(grid)))):\n";
 //     printGrid(grid);
     
-//     // turn 3
+//     // position 3
 //     swap(grid);
 //     transpose(grid);
     
 //     cout << "\ntranspose(swap(reverse(transpose(transpose(swap(grid)))))):\n";
 //     printGrid(grid);
 
-//     // turn 4
+//     // position 4
 //     transpose(grid);
 //     reverse(grid);
 //     cout << "\nreverse(transpose(transpose(swap(reverse(transpose(transpose(swap(grid)))))))):\n";

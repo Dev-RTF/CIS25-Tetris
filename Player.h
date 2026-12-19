@@ -1,6 +1,8 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include <string>
+
 // This class handles a player's score. So far, the only functionality here is adding to it.
 
 class Player {

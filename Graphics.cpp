@@ -19,7 +19,7 @@ Graphics::Graphics() {
                 canvas[r][c] = "┌";
             }
             
-            else if (r == (canvas.size() - canvas.size()) && c == canvas.size() - 1) {
+            else if (r == 0 && c == canvas[0].size() - 1) {
                 canvas[r][c] = "┐";
             }
 
@@ -90,9 +90,41 @@ void Graphics::drawCanvas() {
     cout << currentDisplay; // print the updated everything
 }
 
-array<array<string, 50>, 40>& Graphics::getBoard() { return board; }
+// feature 3
+bool Graphics::replacePiece(const vector<vector<string>>& piece, int pieceX, int pieceY) {
+    auto updatedBoard = board;
+    for (auto& row : updatedBoard) {
+        for (string& cell : row) {
+            if (cell == "▓") {
+                cell = " ";
+            }
+        }
+    }
 
-void Graphics::setBoard(array<array<string, 50>, 40>& newBoard) {
+    for (int r = 0; r < static_cast<int>(piece.size()); r++) {
+        for (int c = 0; c < static_cast<int>(piece[r].size()); c++) {
+            if (piece[r][c] != "▓") {
+                continue;
+            }
+
+            const int boardY = pieceY + r;
+            const int boardX = pieceX + c;
+            if (boardY < 0 || boardY >= static_cast<int>(updatedBoard.size()) ||
+                boardX < 0 || boardX >= static_cast<int>(updatedBoard[0].size()) ||
+                updatedBoard[boardY][boardX] == "█") {
+                return false;
+            }
+            updatedBoard[boardY][boardX] = "▓";
+        }
+    }
+
+    board = updatedBoard;
+    return true;
+}
+
+array<array<string, Graphics::BoardWidth>, Graphics::BoardHeight>& Graphics::getBoard() { return board; }
+
+void Graphics::setBoard(array<array<string, BoardWidth>, BoardHeight>& newBoard) {
     board = newBoard;
 }
 

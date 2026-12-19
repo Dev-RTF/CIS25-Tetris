@@ -1,12 +1,17 @@
 #include <iostream>
-#include <vector>
+#include <mutex>
+#include <queue>
 #include <thread> // for std::this_thread::sleep_for
 #include <chrono> // for std::chrono::seconds
 
-#include "Graphics.h"
 #include "Game.h"
 
 using namespace std;
+
+namespace {
+    mutex inputMutex;
+    queue<char> pendingInputs;
+}
 
 int main() {
     int dropSpeed;
@@ -21,15 +26,40 @@ int main() {
     Game game(dropSpeed, 0);
     game.getPlayer().setName(name);
 
-    cout << "\033[?25l"; // hide the cursor
     game.run();
+    cout << "\033[?25l"; // hide the cursor
 
+    // feature 3
+    thread inputThread([] {
+        char input;
+        while (cin >> input) {
+            lock_guard<mutex> lock(inputMutex);
+            pendingInputs.push(input);
+        }
+    });
+    inputThread.detach();
+    
+    // cout << "\n\nA to move LEFT, D to move RIGHT, W to ROTATE, S to SET, Q to QUIT (press Enter)\n";
+    for (int i = 0; i < 10; i++) { cout << "\n"; }
     // main game loop
     while (game.isGameRunning()) {
+        {
+            lock_guard<mutex> lock(inputMutex); // feature 3
+            while (!pendingInputs.empty()) {
+                game.handleInput(pendingInputs.front());
+                pendingInputs.pop();
+            }
+        }
+
+        if (!game.isGameRunning()) {
+            break;
+        }
+
         std::this_thread::sleep_for(std::chrono::milliseconds(game.getDropSpeed()));
         
         if (!game.fall()) {
             game.settlePiece();
+            game.getPlayer().addPoints(game.clearRow() * 100); // add points
             if (!game.checkTop()) {
                 game.stop();
             }
@@ -43,13 +73,16 @@ int main() {
 
         game.getGraphics().updateCanvas();
         game.getGraphics().drawCanvas();
+        cout << "\nA to move LEFT, D to move RIGHT, W to ROTATE, S to SET, Q to QUIT (press Enter)";
     }
 
     cout << "\033[?25h"; // unhide the cursor
     
+    for (int i = 0; i < 10; i++) { cout << "\n"; }
+
     cout << "\n----- GAME OVER! -----\n";
     cout << "\nGame Results for " << game.getPlayer().getName() << endl;
-    cout << "Score: " << game.getPlayer().getScore();
+    cout << "Score: " << game.getPlayer().getScore() << endl;
     return 0;
 }
 
@@ -132,15 +165,15 @@ class Game {
 }
 
 class Graphics {
-    -canvas : array<array<string, 52>, 42>
-    -board : array<array<string, 50>, 40>
+    -canvas : array<array<string, 40>, 32>
+    -board : array<array<string, 38>, 30>
 
     +Graphics()
     +updateCanvas() void
     +cleanPieceResidue(pieceX : int, pieceY : int, dimensionX : int, dimensionY : int) void
     +drawCanvas() void
-    +getBoard() array<array<string, 50>, 40>&
-    +setBoard(newBoard : array<array<string, 50>, 40>&) void
+    +getBoard() array<array<string, 38>, 30>&
+    +setBoard(newBoard : array<array<string, 38>, 30>&) void
 }
 
 Game --> "1" Graphics

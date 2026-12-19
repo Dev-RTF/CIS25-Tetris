@@ -10,11 +10,11 @@
 
 class Game {
     private:
-        int highestScore;
         int dropSpeed; // The milliseconds waited before a piece starts falling again
+        int originalDropSpeed; // Used to force-set pieces in handleInput()
         bool isRunning;
         bool pieceIsPresent; // is there a piece on the board that can be interacted with?
-        
+
         Graphics graphics;
         Piece piece;
         Player player;
@@ -32,9 +32,10 @@ class Game {
         bool checkTop();
 
         void addPieceToBoard();
+        void setDropSpeed(int speed);
         
-        
-        bool setDropSpeed();
+        void handleInput(char key);
+        int clearRow();
 
         // getters
         bool isGameRunning();
@@ -42,9 +43,7 @@ class Game {
         Piece& getPiece();
         Graphics& getGraphics();
         Player& getPlayer();
-        int getHighestScore();
         int getDropSpeed();
-        
         
 };
 
