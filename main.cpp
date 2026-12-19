@@ -9,15 +9,24 @@
 using namespace std;
 
 int main() {
-    
-    Game game(1, 0);
+    int dropSpeed;
+    string name;
+
+    cout << "----- TETRIS -----\n";
+    cout << "Enter your player name: ";
+    cin >> name;
+    cout << "Enter drop speed: ";
+    cin >> dropSpeed;
+
+    Game game(dropSpeed, 0);
+    game.getPlayer().setName(name);
 
     cout << "\033[?25l"; // hide the cursor
     game.run();
 
     // main game loop
     while (game.isGameRunning()) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(game.getDropSpeed()));
         
         if (!game.fall()) {
             game.settlePiece();
@@ -37,7 +46,10 @@ int main() {
     }
 
     cout << "\033[?25h"; // unhide the cursor
-    cout << "Done" << endl;
+    
+    cout << "\n----- GAME OVER! -----\n";
+    cout << "\nGame Results for " << game.getPlayer().getName() << endl;
+    cout << "Score: " << game.getPlayer().getScore();
     return 0;
 }
 
@@ -53,9 +65,12 @@ classDiagram
 
 class Player {
     -score: int
+    -name : string
     
     +addPoints(points : int) bool
     +getScore() int
+    +setName(name : string)
+    +getName() string
 }
 
 class Piece {

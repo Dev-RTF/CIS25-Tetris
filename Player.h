@@ -6,10 +6,13 @@
 class Player {
     private:
         int score;
+        std::string name;
     public:
         Player();
-        bool addPoints(int points);
+        void addPoints(int points);
         int getScore();
+        void setName(std::string name);
+        std::string getName();
 };
 
 #endif

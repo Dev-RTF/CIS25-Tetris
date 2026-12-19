@@ -11,10 +11,10 @@
 class Game {
     private:
         int highestScore;
-        int dropSpeed; // have this class somehow be connected to Piece class
+        int dropSpeed; // The milliseconds waited before a piece starts falling again
         bool isRunning;
         bool pieceIsPresent; // is there a piece on the board that can be interacted with?
-
+        
         Graphics graphics;
         Piece piece;
         Player player;
